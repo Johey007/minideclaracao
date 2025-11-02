@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini declaração ❤️ </title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background: antiquewhite;
+  }
+
+  .container {
+    text-align: center;
+    padding: 30px;
+    max-width: 400px;
+  }
+
+  #texto {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    min-height: 60px;
+    transition: opacity 0.3s ease;
+  }
+
+  .botoes {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  button {
+    background-color: #a47dab;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background-color: #725078;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div id="texto">Mini declaração para Gabi Azevedo, meu bem. Eu te amo daqui para a lua e voltando ❤️</div>
+  <div class="botoes">
+    <button onclick="voltar()">⬅ Voltar</button>
+    <button onclick="continuar()">Continuar ➡</button>
+  </div>
+</div>
+
+<script>
+  const textos = [
+    "Mini declaração para Gabi Azevedo, meu bem. Eu te amo daqui para a lua e voltando ❤️",
+    "Esse meu site pode nâo ser mega detalhado, e não representa parte do meu amor por ti ❤️",
+    "Afinal, nem o melhor dev do mundo, representaria tamanho amor num site ❤️",
+    "Eu amo seu carinho, seu abraço e seu olhar. Também amo nossos beijos intensos ❤️",
+    "Amo dormir em seus braços tranquilamente. Seu cafuné aquece meu ❤️",
+    "Eu esqueço minhas inseguranças ao seu lado. Você é meu porto seguro ❤️",
+    "Pois eu sinto seu amor, que é leve e tranquilo. Estar com voce é como um rio suave ❤️",
+    "Meu amor por você só cresce cada vez mais. A cada beijo quero te beijar mais ❤️",
+    "Sua voz é mais bela que solos de guitarra. Seu sorriso mais brilhante que a lua ❤️",
+    "Eu te amo muito e eu quero que você o saiba. Também quero dividir a minha vida contigo ❤️"
+  ];
+
+  let indice = 0;
+  const textoEl = document.getElementById("texto");
+  let intervalo; // guardará o timer automático
+
+  function atualizarTexto() {
+    textoEl.style.opacity = 0;
+    setTimeout(() => {
+      textoEl.textContent = textos[indice];
+      textoEl.style.opacity = 1;
+    }, 200);
+  }
+
+  function continuar() {
+    indice = (indice + 1) % textos.length;
+    atualizarTexto();
+    reiniciarTimer();
+  }
+
+  function voltar() {
+    indice = (indice - 1 + textos.length) % textos.length;
+    atualizarTexto();
+    reiniciarTimer();
+  }
+
+  function iniciarTimer() {
+    intervalo = setInterval(() => {
+      continuar();
+    }, 5000); // muda a cada 5 segundos
+  }
+
+  function reiniciarTimer() {
+    clearInterval(intervalo);
+    iniciarTimer();
+  }
+
+  // inicia automaticamente quando a página carrega
+  iniciarTimer();
+</script>
+
+</body>
+</html>
